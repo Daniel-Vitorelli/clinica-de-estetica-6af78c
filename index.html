@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clinica de Estetica</title>
+  <meta name="description" content="Avaliacao personalizada, protocolos seguros e resultados que aparecem no espelho. Atendimento com hora marcada, sem fila e sem enrolacao." />
+  <meta name="theme-color" content="#08080c" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="Avaliacao personalizada, protocolos seguros e resultados que aparecem no espelho. Atendimento com hora marcada, sem fila e sem enrolacao." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27hsl(330 88% 62%)%27/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --accent: hsl(330 88% 62%);
+      --accent-soft: hsl(330 88% 62% / 0.14);
+      --accent-line: hsl(330 88% 62% / 0.32);
+      --bg: #08080c;
+      --panel: #101017;
+      --line: #22222e;
+      --text: #f4f4f7;
+      --muted: #a2a2b2;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(1100px 600px at 12% -10%, var(--accent-soft), transparent 60%), var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 8, 12, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; }
+    .dot { width: 12px; height: 12px; border-radius: 4px; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px;
+      font-weight: 650; font-size: 15px;
+      background: var(--accent); color: #08080c;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 10px 30px -12px var(--accent);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); box-shadow: none; }
+    .btn.ghost:hover { border-color: var(--accent); }
+    .hero { padding: clamp(56px, 12vw, 120px) 0 clamp(40px, 8vw, 88px); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--accent-line);
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: 1.04; letter-spacing: -0.035em;
+      margin: 20px 0 18px; max-width: 18ch;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 58ch; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .trust { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .trust div { font-size: 13px; color: var(--muted); }
+    .trust strong { display: block; font-size: 22px; color: var(--text); letter-spacing: -0.02em; }
+    section { padding: clamp(44px, 8vw, 84px) 0; }
+    .kicker { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    h2 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.03em; margin: 0 0 12px; }
+    .section-head p { color: var(--muted); max-width: 56ch; margin: 0 0 34px; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .card {
+      background: linear-gradient(180deg, #14141d, #0d0d13);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--accent-line); transform: translateY(-3px); }
+    .card-num { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); }
+    .card h3 { font-size: 19px; margin: 12px 0 8px; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .band {
+      border: 1px solid var(--line); border-radius: calc(var(--radius) + 8px);
+      background: radial-gradient(700px 260px at 20% 0%, var(--accent-soft), transparent 70%), var(--panel);
+      padding: clamp(28px, 5vw, 52px);
+      display: grid; gap: 24px; align-items: center;
+    }
+    .band h2 { margin: 0; }
+    .band p { color: var(--muted); margin: 10px 0 0; max-width: 52ch; }
+    footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--muted); font-size: 14px; }
+    .foot { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+    @media (max-width: 720px) {
+      nav { display: none; }
+      .bar > .btn { padding: 10px 16px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><span class="dot"></span>Clinica de Estetica</a>
+      <nav>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#como">Como funciona</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn" href="#contato">Agendar avaliacao</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="badge">Clinica de Estetica - atendimento com hora marcada</span>
+        <h1>Sua pele merece um cuidado de verdade</h1>
+        <p class="lead">Avaliacao personalizada, protocolos seguros e resultados que aparecem no espelho. Atendimento com hora marcada, sem fila e sem enrolacao.</p>
+        <div class="actions">
+          <a class="btn" href="#contato">Agendar avaliacao</a>
+          <a class="btn ghost" href="#beneficios">Ver o que esta incluido</a>
+        </div>
+        <div class="trust">
+          <div><strong>+10 anos</strong>de experiencia no segmento</div>
+          <div><strong>4,9/5</strong>media de avaliacao dos clientes</div>
+          <div><strong>1 dia util</strong>para responder o primeiro contato</div>
+        </div>
+      </div>
+    </section>
+    <section id="beneficios">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Por que escolher</p>
+          <h2>O basico bem feito, do primeiro contato ao resultado</h2>
+          <p>Tres pontos que mudam a experiencia de quem contrata Clinica de Estetica.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3>Avaliacao completa</h3>
+            <p>Diagnostico da pele antes de qualquer procedimento, com plano claro e valores fechados.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3>Protocolos seguros</h3>
+            <p>Produtos registrados e tecnicas atualizadas, conduzidas por profissional habilitado.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3>Resultado acompanhado</h3>
+            <p>Retornos programados para ajustar o tratamento conforme a sua evolucao.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="como">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Como funciona</p>
+          <h2>Tres passos, sem burocracia</h2>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="card-num">01</span><h3>Voce chama</h3><p>Fale pelo canal que preferir, conte o que precisa e receba as opcoes de horario.</p></article>
+          <article class="card"><span class="card-num">02</span><h3>Nos avaliamos</h3><p>Entendemos o seu caso e apresentamos escopo, prazo e valor antes de comecar.</p></article>
+          <article class="card"><span class="card-num">03</span><h3>Voce acompanha</h3><p>Execucao combinada e um contato direto para tirar duvidas durante o processo.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="contato">
+      <div class="wrap">
+        <div class="band">
+          <div>
+            <h2>Pronto para comecar?</h2>
+            <p>Responda em menos de um minuto. Sem compromisso e sem taxa de avaliacao.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/?text=Ola%2C%20vim%20pelo%20site%20Clinica%20de%20Estetica">Agendar avaliacao</a>
+            <a class="btn ghost" href="mailto:contato@exemplo.com">Enviar e-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Clinica de Estetica</span>
+      <span>Copyright 2026. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+</body>
+</html>
